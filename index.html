@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Haya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#1a001f,#330033,#000);
+color:white;
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+color:#ff4da6;
+font-size:18px;
+animation:float 8s linear infinite;
+opacity:0.7;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* Main Card */
+.container{
+width:92%;
+max-width:420px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,0,128,0.3);
+animation:fadeIn 1.5s ease-in-out;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#ff66cc;
+margin-bottom:10px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ff66cc;}
+to{text-shadow:0 0 25px #ff1493;}
+}
+
+.question{
+margin:20px 0;
+font-size:20px;
+min-height:60px;
+}
+
+button{
+padding:12px 18px;
+margin:8px;
+border:none;
+border-radius:30px;
+background:#ff1493;
+color:white;
+font-size:14px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff4da6;
+}
+
+#noBtn{
+position:relative;
+}
+
+.compliment{
+margin-top:15px;
+color:#ff99dd;
+font-size:15px;
+min-height:40px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(15px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>Haya 💖</h1>
+<div class="question" id="question"></div>
+<div id="answers"></div>
+<div class="compliment" id="compliment"></div>
+</div>
+
+<script>
+// Start music after first tap (iPhone policy)
+document.body.addEventListener("click",()=>{
+document.getElementById("bgMusic").play();
+},{once:true});
+
+// Floating hearts generator
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="❤";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+},400);
+
+const questions=[
+"Do you love me? ❤️",
+"What makes our love magical?",
+"If I hug you tight right now?",
+"What melts your heart instantly?",
+"Will you grow old with me? 💍"
+];
+
+const compliments=[
+"Your smile right now is brighter than every star.",
+"Your eyes hold my entire universe.",
+"Your lips were made for my forever.",
+"Your hair falling softly makes you breathtaking.",
+"You are the most beautiful blessing of my life."
+];
+
+let current=0;
+
+function loadQuestion(){
+document.getElementById("compliment").innerText="";
+document.getElementById("question").innerText=questions[current];
+const ansDiv=document.getElementById("answers");
+ansDiv.innerHTML="";
+
+if(current===0){   // FIRST QUESTION (Playful Love One)
+let yesBtn=document.createElement("button");
+yesBtn.innerText="Yes 💖";
+yesBtn.onclick=()=>{
+document.getElementById("compliment").innerText=compliments[current];
+setTimeout(()=>{current++;loadQuestion();},1500);
+};
+
+let noBtn=document.createElement("button");
+noBtn.innerText="No 🙈";
+noBtn.id="noBtn";
+
+noBtn.onmouseover=()=>{
+noBtn.style.position="absolute";
+noBtn.style.top=Math.random()*200+"px";
+noBtn.style.left=Math.random()*200+"px";
+};
+
+ansDiv.appendChild(yesBtn);
+ansDiv.appendChild(noBtn);
+}else{
+["Forever","Always","Only You"].forEach(text=>{
+let btn=document.createElement("button");
+btn.innerText=text;
+btn.onclick=()=>{
+document.getElementById("compliment").innerText=compliments[current];
+setTimeout(()=>{
+current++;
+if(current<questions.length){
+loadQuestion();
+}else{
+finale();
+}
+},1500);
+};
+ansDiv.appendChild(btn);
+});
+}
+}
+
+function finale(){
+document.querySelector(".question").innerText="You are my forever, Haya ❤️";
+document.getElementById("answers").innerHTML="";
+launchSparkles();
+}
+
+function launchSparkles(){
+for(let i=0;i<150;i++){
+let spark=document.createElement("div");
+spark.innerHTML="✨";
+spark.style.position="absolute";
+spark.style.left=Math.random()*100+"vw";
+spark.style.top=Math.random()*100+"vh";
+spark.style.fontSize="18px";
+document.body.appendChild(spark);
+setTimeout(()=>spark.remove(),2000);
+}
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
